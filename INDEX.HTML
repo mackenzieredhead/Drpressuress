@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Pressure | Professional Pressure Washing Edinburgh & Scotland</title>
+  <meta name="description" content="Professional pressure washing, roof cleaning, driveway cleaning and exterior maintenance services in Edinburgh and surrounding 40 miles. Call 01315606884." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1f0d;
+      --navy-mid: #132613;
+      --blue: #1a5c1a;
+      --sky: #25a025;
+      --ice: #a8f0a8;
+      --white: #f4fcf4;
+      --grey: #8aaa8a;
+      --accent: #1dc81d;
+      --accent2: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4vw;
+      background: rgba(13,31,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(29,200,29,0.15);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--grey);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent); color: #0d1f0d;
+      padding: 0.6rem 1.4rem; border-radius: 4px;
+      font-weight: 600; font-size: 0.85rem;
+      text-decoration: none; letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: #33e033; transform: translateY(-1px); }
+
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 8rem 4vw 4rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(29,200,29,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(29,200,29,0.08) 0%, transparent 60%),
+        var(--navy);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(29,200,29,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,200,29,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 60% 40%, black 30%, transparent 80%);
+    }
+
+    .water-drops {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .drop {
+      position: absolute;
+      width: 2px; border-radius: 999px;
+      background: linear-gradient(to bottom, transparent, var(--accent));
+      animation: fall linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(29,200,29,0.12);
+      border: 1px solid rgba(29,200,29,0.3);
+      padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+    .hero-title .line2 { color: var(--accent); }
+    .hero-title .line3 { color: var(--ice); font-size: 0.55em; letter-spacing: 0.12em; }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--grey); line-height: 1.7;
+      max-width: 480px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.65s ease both;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: #0d1f0d;
+      padding: 0.9rem 2rem; border-radius: 5px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: all 0.2s;
+      box-shadow: 0 0 30px rgba(29,200,29,0.3);
+    }
+    .btn-primary:hover {
+      background: #33e033;
+      transform: translateY(-2px);
+      box-shadow: 0 0 45px rgba(29,200,29,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(168,240,168,0.3);
+      color: var(--white);
+      padding: 0.9rem 2rem; border-radius: 5px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      animation: fadeUp 0.7s 0.8s ease both;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem; color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--grey);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .trust-bar {
+      background: rgba(19,38,19,0.8);
+      border-top: 1px solid rgba(29,200,29,0.2);
+      border-bottom: 1px solid rgba(29,200,29,0.2);
+      padding: 1.2rem 4vw;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem; color: var(--grey);
+      font-weight: 500; letter-spacing: 0.05em;
+    }
+    .trust-icon { font-size: 1.1rem; }
+
+    section { padding: 6rem 4vw; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.2em;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--grey); font-size: 1rem;
+      line-height: 1.7; max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    #services { background: var(--navy-mid); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: rgba(29,200,29,0.12);
+      border: 1px solid rgba(29,200,29,0.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--navy-mid);
+      padding: 2rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      height: 2px; width: 0;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .service-card:hover { background: rgba(29,200,29,0.1); }
+    .service-card:hover::after { width: 100%; }
+
+    .service-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 0.05em;
+      margin-bottom: 0.5rem; color: var(--white);
+    }
+
+    .service-desc { font-size: 0.88rem; color: var(--grey); line-height: 1.6; }
+
+    #why { position: relative; overflow: hidden; }
+    #why::before {
+      content: '';
+      position: absolute; top: 0; right: -10%;
+      width: 50%; height: 100%;
+      background: radial-gradient(ellipse at center, rgba(29,200,29,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 900px;
+    }
+
+    .why-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: rgba(19,38,19,0.6);
+      border: 1px solid rgba(29,200,29,0.12);
+      padding: 1.5rem; border-radius: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .why-item:hover {
+      border-color: rgba(29,200,29,0.4);
+      transform: translateY(-2px);
+    }
+
+    .why-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem; line-height: 1;
+      color: rgba(29,200,29,0.25);
+      min-width: 2rem;
+    }
+
+    .why-text h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .why-text p { font-size: 0.83rem; color: var(--grey); line-height: 1.6; }
+
+    #area { background: var(--navy-mid); }
+
+    .area-content {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+
+    .area-map {
+      background: rgba(13,31,13,0.8);
+      border: 1px solid rgba(29,200,29,0.2);
+      border-radius: 12px;
+      padding: 2rem;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    .map-pin {
+      font-size: 3rem; display: block; margin-bottom: 1rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .map-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); }
+    .map-sub { font-size: 0.85rem; color: var(--grey); margin-top: 0.4rem; }
+
+    .radius-ring {
+      position: absolute;
+      border: 1px solid rgba(29,200,29,0.15);
+      border-radius: 50%;
+      animation: expand 3s ease-in-out infinite;
+    }
+    .ring1 { width: 60%; height: 60%; animation-delay: 0s; }
+    .ring2 { width: 80%; height: 80%; animation-delay: 0.6s; }
+    .ring3 { width: 100%; height: 100%; animation-delay: 1.2s; }
+    @keyframes expand {
+      0%, 100% { opacity: 0.3; transform: scale(0.95); }
+      50% { opacity: 0.6; transform: scale(1); }
+    }
+
+    .area-towns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .town-tag {
+      background: rgba(29,200,29,0.08);
+      border: 1px solid rgba(29,200,29,0.25);
+      color: var(--ice);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px; font-size: 0.78rem; font-weight: 500;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(29,200,29,0.12);
+      border-radius: 10px; padding: 1.8rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .review-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(29,200,29,0.35);
+    }
+
+    .stars { color: #fbbf24; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+    .review-text { font-size: 0.9rem; color: var(--ice); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+    .reviewer { font-size: 0.82rem; color: var(--grey); font-weight: 600; }
+
+    #contact { background: var(--navy-mid); position: relative; overflow: hidden; }
+    #contact::before {
+      content: 'DR. PRESSURE';
+      position: absolute; bottom: -2rem; right: -1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12rem; color: rgba(29,200,29,0.04);
+      pointer-events: none; white-space: nowrap; letter-spacing: 0.05em;
+    }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start; position: relative; z-index: 1;
+    }
+
+    .contact-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .contact-info p { color: var(--grey); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; }
+
+    .contact-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .contact-detail-icon {
+      width: 44px; height: 44px;
+      background: rgba(29,200,29,0.1);
+      border: 1px solid rgba(29,200,29,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-detail-text a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .contact-detail-text a:hover { color: var(--accent); }
+    .contact-detail-label { font-size: 0.75rem; color: var(--grey); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .contact-form {
+      background: rgba(13,31,13,0.6);
+      border: 1px solid rgba(29,200,29,0.15);
+      border-radius: 12px; padding: 2rem;
+    }
+
+    .form-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--grey); margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(13,31,13,0.8);
+      border: 1px solid rgba(29,200,29,0.2);
+      border-radius: 6px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29,200,29,0.1);
+    }
+    .form-group select option { background: var(--navy-mid); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      width: 100%; background: var(--accent); color: #0d1f0d;
+      border: none; padding: 1rem; border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s;
+      box-shadow: 0 0 30px rgba(29,200,29,0.2);
+    }
+    .btn-submit:hover {
+      background: #33e033; transform: translateY(-2px);
+      box-shadow: 0 0 45px rgba(29,200,29,0.4);
+    }
+
+    footer {
+      background: #060f06;
+      padding: 2rem 4vw;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(29,200,29,0.1);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; }
+    .footer-logo span { color: var(--accent); }
+    .footer-text { font-size: 0.8rem; color: var(--grey); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-size: 0.8rem; color: var(--grey); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .area-content { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Dr.<span>Pressure</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#area">Coverage</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:01315606884" class="nav-cta">📞 Get a Free Quote</a>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="water-drops" id="drops"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Edinburgh & Central Scotland's #1 Pressure Washing Specialists</div>
+      <h1 class="hero-title">
+        <span class="line1">WE MAKE</span><br>
+        <span class="line2">EVERYTHING</span><br>
+        <span class="line3">LOOK BRAND NEW</span>
+      </h1>
+      <p class="hero-sub">Professional pressure washing, roof cleaning, and exterior maintenance across Edinburgh and a 40-mile radius. Residential & commercial.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+        <a href="tel:01315606884" class="btn-secondary">Call 0131 560 6884</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Jobs Completed</div></div>
+        <div class="stat"><div class="stat-num">40mi</div><div class="stat-label">Coverage Radius</div></div>
+        <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Average Rating</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">✅</span> Fully Insured</div>
+    <div class="trust-item"><span class="trust-icon">⚡</span> Same Week Service</div>
+    <div class="trust-item"><span class="trust-icon">💷</span> Transparent Pricing</div>
+    <div class="trust-item"><span class="trust-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span> Local Edinburgh Business</div>
+    <div class="trust-item"><span class="trust-icon">🔁</span> Free Re-clean Guarantee</div>
+  </div>
+
+  <section id="services">
+    <div class="section-label reveal">What We Do</div>
+    <h2 class="section-title reveal">Our Services</h2>
+    <p class="section-sub reveal">From domestic driveways to large commercial properties — we've got the equipment and expertise to handle it all.</p>
+    <div class="services-grid reveal">
+      <div class="service-card"><span class="service-icon">💧</span><div class="service-name">Pressure Washing</div><p class="service-desc">High-power pressure washing for any surface. We remove years of dirt, grime, and discolouration fast and effectively.</p></div>
+      <div class="service-card"><span class="service-icon">🏠</span><div class="service-name">Roof Cleaning</div><p class="service-desc">Specialist soft-wash roof cleaning that removes moss, algae, and lichen without damaging tiles or slates.</p></div>
+      <div class="service-card"><span class="service-icon">🛣️</span><div class="service-name">Driveway & Concrete</div><p class="service-desc">Transform stained driveways, paths, and patios. We also apply sealant to protect against future growth.</p></div>
+      <div class="service-card"><span class="service-icon">🌿</span><div class="service-name">Deck & Patio Cleaning</div><p class="service-desc">Restore your decking and patio slabs to their original condition — safe for all materials including wood, stone, and composite.</p></div>
+      <div class="service-card"><span class="service-icon">🏢</span><div class="service-name">House Exterior Washing</div><p class="service-desc">Full exterior house washes removing algae, dirt and staining from render, brick, cladding, and UPVC.</p></div>
+      <div class="service-card"><span class="service-icon">🍂</span><div class="service-name">Gutter Cleaning</div><p class="service-desc">We clear and flush gutters and downpipes to prevent damp and water damage — internal and external cleaning available.</p></div>
+      <div class="service-card"><span class="service-icon">🚧</span><div class="service-name">Fence Cleaning</div><p class="service-desc">Strip back moss, mildew, and weathering from timber, composite, and metal fences. We can also treat and re-stain.</p></div>
+      <div class="service-card"><span class="service-icon">🏗️</span><div class="service-name">Commercial Services</div><p class="service-desc">Fleet washing, car parks, retail units, industrial sites and more. Regular contracts available with preferential rates.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="section-label reveal">Why Choose Us</div>
+    <h2 class="section-title reveal">The Dr. Pressure Difference</h2>
+    <p class="section-sub reveal">We're not just another pressure washing company. Here's what sets us apart from the rest.</p>
+    <div class="why-grid reveal">
+      <div class="why-item"><div class="why-num">01</div><div class="why-text"><h3>Professional Equipment</h3><p>We use industrial-grade hot and cold pressure washers, not domestic kit. The results speak for themselves.</p></div></div>
+      <div class="why-item"><div class="why-num">02</div><div class="why-text"><h3>Fully Insured</h3><p>Full public liability insurance on every job. Your property is in safe hands from start to finish.</p></div></div>
+      <div class="why-item"><div class="why-num">03</div><div class="why-text"><h3>Eco-Friendly Treatments</h3><p>Our biocide treatments are environmentally responsible — tough on moss and algae, safe for plants, pets, and people.</p></div></div>
+      <div class="why-item"><div class="why-num">04</div><div class="why-text"><h3>Competitive Pricing</h3><p>Honest, upfront quotes with no hidden costs. We'll always beat a like-for-like quote from a competitor.</p></div></div>
+      <div class="why-item"><div class="why-num">05</div><div class="why-text"><h3>Fast Turnaround</h3><p>Most jobs booked within the week. We respect your time and always show up when we say we will.</p></div></div>
+      <div class="why-item"><div class="why-num">06</div><div class="why-text"><h3>Satisfaction Guarantee</h3><p>Not happy with the result? We'll come back and put it right — no questions asked, no extra charge.</p></div></div>
+    </div>
+  </section>
+
+  <section id="area">
+    <div class="area-content">
+      <div>
+        <div class="section-label reveal">Service Coverage</div>
+        <h2 class="section-title reveal">Edinburgh & Surrounding Area</h2>
+        <p class="section-sub reveal">Based in Edinburgh, we cover a 40-mile radius taking in much of Central Scotland. Not sure if we cover your area? Just give us a call.</p>
+        <div class="area-towns reveal">
+          <span class="town-tag">Edinburgh</span><span class="town-tag">Leith</span><span class="town-tag">Musselburgh</span><span class="town-tag">Dalkeith</span><span class="town-tag">Penicuik</span><span class="town-tag">Livingston</span><span class="town-tag">Linlithgow</span><span class="town-tag">Bathgate</span><span class="town-tag">Dunfermline</span><span class="town-tag">Kirkcaldy</span><span class="town-tag">Falkirk</span><span class="town-tag">Stirling</span><span class="town-tag">Haddington</span><span class="town-tag">North Berwick</span><span class="town-tag">& more…</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:2rem;">Check Your Area →</a>
+      </div>
+      <div class="area-map reveal">
+        <div class="radius-ring ring1"></div>
+        <div class="radius-ring ring2"></div>
+        <div class="radius-ring ring3"></div>
+        <div class="area-map-inner" style="text-align:center">
+          <span class="map-pin">📍</span>
+          <div class="map-title">Edinburgh</div>
+          <div class="map-sub">40-mile service radius</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-label reveal">Testimonials</div>
+    <h2 class="section-title reveal">What Our Customers Say</h2>
+    <p class="section-sub reveal">Don't just take our word for it — here's what people across Edinburgh and Central Scotland have to say.</p>
+    <div class="reviews-grid reveal">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Absolutely transformed my driveway. It was black with moss and algae — now it looks brand new. Will definitely be using Dr. Pressure again."</p><div class="reviewer">— Sarah M., Edinburgh</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Used them for a full roof clean and house wash. Brilliant job, turned up on time and left everything spotless. Highly recommend to anyone in the area."</p><div class="reviewer">— James R., Musselburgh</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Great value for money. Our patio and decking look incredible after years of neglect. Very professional team from start to finish."</p><div class="reviewer">— Karen T., Livingston</div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2>Get Your Free Quote Today</h2>
+        <p>Ready to see the Dr. Pressure difference? Fill in the form or give us a call and we'll get back to you fast with a no-obligation quote.</p>
+        <div class="contact-detail"><div class="contact-detail-icon">📞</div><div class="contact-detail-text"><div class="contact-detail-label">Phone</div><a href="tel:01315606884">0131 560 6884</a></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">✉️</div><div class="contact-detail-text"><div class="contact-detail-label">Email</div><a href="mailto:drpressurescotland@gmail.com">drpressurescotland@gmail.com</a></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">📍</div><div class="contact-detail-text"><div class="contact-detail-label">Service Area</div><span style="color:var(--white);font-weight:500">Edinburgh & 40-Mile Radius</span></div></div>
+        <div class="contact-detail"><div class="contact-detail-icon">🕐</div><div class="contact-detail-text"><div class="contact-detail-label">Hours</div><span style="color:var(--white);font-weight:500">Mon–Sat: 7am – 7pm</span></div></div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-title">Request a Free Quote</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" /></div>
+        </div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="07700 900 000" /></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" /></div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="" disabled selected>Select a service…</option>
+            <option>Pressure Washing</option>
+            <option>Roof Cleaning</option>
+            <option>Driveway & Concrete Cleaning</option>
+            <option>Deck & Patio Cleaning</option>
+            <option>House Exterior Washing</option>
+            <option>Gutter Cleaning</option>
+            <option>Fence Cleaning</option>
+            <option>Commercial Services</option>
+            <option>Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Postcode</label><input type="text" placeholder="EH1 1AB" /></div>
+        <div class="form-group"><label>Additional Details (Optional)</label><textarea placeholder="Tell us a bit about the job — size, condition, any access issues etc."></textarea></div>
+        <button class="btn-submit" onclick="this.textContent=' Request Sent! We\'ll be in touch shortly.';this.style.background='#22c55e';this.disabled=true;">Send My Free Quote Request →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Dr.<span>Pressure</span></div>
+    <p class="footer-text">© 2025 Dr. Pressure Maintenance Services. Edinburgh, Scotland.</p>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:drpressurescotland@gmail.com">Email Us</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    const container = document.getElementById('drops');
+    for (let i = 0; i < 25; i++) {
+      const d = document.createElement('div');
+      d.className = 'drop';
+      d.style.left = Math.random() * 100 + '%';
+      d.style.height = (40 + Math.random() * 60) + 'px';
+      d.style.animationDuration = (2 + Math.random() * 4) + 's';
+      d.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(d);
+    }
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
